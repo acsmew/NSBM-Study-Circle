@@ -175,7 +175,9 @@ $groups = $stmt->fetchAll();
             <a href="materials.php" class="btn-upload">Upload Note</a>
             <div class="user-profile">
                 <div class="avatar-small"><?= strtoupper(substr($_SESSION['name'], 0, 1)) ?></div>
-                <a href="../logout.php" style="margin-left: 0.5rem;" title="Logout">🚪</a>
+                <a href="../logout.php" style="margin-left: 0.5rem; color: var(--text-secondary);" title="Sign out">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </a>
             </div>
         </div>
     </nav>
@@ -184,9 +186,9 @@ $groups = $stmt->fetchAll();
 
         <aside class="sidebar">
             <ul class="sidebar-menu">
-                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon">🏠</span><span class="sidebar-text">Home</span></a></li>
-                <li><a href="forum.php" class="sidebar-link"><span class="sidebar-icon">💬</span><span class="sidebar-text">Forum</span></a></li>
-                <li><a href="groups.php" class="sidebar-link active"><span class="sidebar-icon">👥</span><span class="sidebar-text">Study Groups</span></a></li>
+                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span class="sidebar-text">Home</span></a></li>
+                <li><a href="forum.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span class="sidebar-text">Forum</span></a></li>
+                <li><a href="groups.php" class="sidebar-link active"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="sidebar-text">Study Groups</span></a></li>
             </ul>
         </aside>
 
@@ -194,7 +196,9 @@ $groups = $stmt->fetchAll();
 
         <div class="info-banner" style="background: #F0FDF4; border-color: #D1FAE5; margin-bottom: 1.5rem;">
             <div class="info-banner-left">
-                <div class="info-banner-icon" style="color: #059669; font-size: 2rem;">👥</div>
+                <div class="info-banner-icon" style="color: #059669; font-size: 2rem;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
                 <div>
                     <h4 style="color: #065F46; font-size: 1.2rem;">Collaborate and Learn Together</h4>
                     <p style="color: #047857;">Create private study groups with secret join codes, share revision notes, and host live study sessions.</p>
@@ -205,7 +209,9 @@ $groups = $stmt->fetchAll();
 
         <div class="quick-join-card" style="background: white; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; box-shadow: var(--shadow-sm);">
             <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="width: 46px; height: 46px; border-radius: 12px; background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">🔑</div>
+                <div style="width: 44px; height: 44px; border-radius: 12px; background: #ECFDF5; color: #059669; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="M21 2l-9.6 9.6"></path><path d="M15.5 7.5l3 3"></path></svg>
+                </div>
                 <div>
                     <h4 style="margin: 0 0 3px 0; color: #1E293B; font-size: 1.05rem; font-weight: 800;">Have an Invite Code?</h4>
                     <p style="margin: 0; color: #64748B; font-size: 0.88rem;">Enter the code shared by your group admin to join instantly.</p>
@@ -214,7 +220,7 @@ $groups = $stmt->fetchAll();
             <form method="POST" class="quick-join-form" style="display: flex; gap: 8px; flex-grow: 1; max-width: 440px; margin: 0;">
                 <input type="hidden" name="action" value="join_group">
                 <input type="text" name="join_code" placeholder="Enter Join Code (e.g. GRP-4821)" required style="flex-grow: 1; padding: 0.7rem 1rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.95rem; text-transform: uppercase; font-family: monospace; font-weight: 700; letter-spacing: 0.5px;">
-                <button type="submit" class="btn btn-primary" style="background: #4F46E5; color: white; white-space: nowrap; font-weight: 700; padding: 0.7rem 1.3rem; border: none; cursor: pointer;">🔑 Join Group</button>
+                <button type="submit" class="btn btn-primary" style="background: #059669; color: white; white-space: nowrap; font-weight: 700; padding: 0.7rem 1.3rem; border: none; cursor: pointer;">Join Group</button>
             </form>
         </div>
 
@@ -234,9 +240,9 @@ $groups = $stmt->fetchAll();
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.85rem;">
                     <div class="group-icon" style="margin-bottom: 0;">📚</div>
                     <?php if($is_creator): ?>
-                        <span style="background: #ECFDF5; color: #059669; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid #A7F3D0;">👑 You're Admin</span>
+                        <span style="background: #ECFDF5; color: #059669; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; border: 1px solid #A7F3D0;">Admin</span>
                     <?php elseif($group['is_member']): ?>
-                        <span style="background: #F1F5F9; color: #475569; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 20px;">✓ Member</span>
+                        <span style="background: #F1F5F9; color: #475569; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 20px;">Member</span>
                     <?php endif; ?>
                 </div>
 
@@ -244,24 +250,24 @@ $groups = $stmt->fetchAll();
                 <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; flex-grow: 1;"><?= htmlspecialchars($group['description'] ?: 'No description provided.') ?></p>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--border-color);">
-                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary);">👤 <?= $group['member_count'] ?> Members</span>
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary);"><?= $group['member_count'] ?> Members</span>
                     <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-secondary);">Admin: <?= htmlspecialchars(explode(' ', $group['creator_name'])[0]) ?></span>
                 </div>
 
                 <?php if($is_creator): ?>
 
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 0.85rem; background: #F8FAFC; border: 1px dashed #CBD5E1; padding: 0.45rem 0.75rem; border-radius: 6px;">
-                        <span style="font-size: 0.82rem; color: #64748B; font-weight: 600;">🔑 Code: <strong style="color: #0F172A; font-family: monospace; font-size: 0.9rem; letter-spacing: 0.5px;"><?= htmlspecialchars($group['join_code'] ?? 'N/A') ?></strong></span>
-                        <button type="button" onclick="copyJoinCode('<?= htmlspecialchars($group['join_code'] ?? '', ENT_QUOTES) ?>')" style="background: none; border: none; cursor: pointer; color: #4F46E5; font-size: 0.8rem; font-weight: 700; padding: 2px 6px;" title="Copy Code">📋 Copy</button>
+                        <span style="font-size: 0.82rem; color: #64748B; font-weight: 600;">Code: <strong style="color: #0F172A; font-family: monospace; font-size: 0.9rem; letter-spacing: 0.5px;"><?= htmlspecialchars($group['join_code'] ?? 'N/A') ?></strong></span>
+                        <button type="button" onclick="copyJoinCode('<?= htmlspecialchars($group['join_code'] ?? '', ENT_QUOTES) ?>')" style="background: none; border: none; cursor: pointer; color: #059669; font-size: 0.8rem; font-weight: 700; padding: 2px 6px;" title="Copy Code">Copy</button>
                     </div>
                     <a href="group_view.php?id=<?= $group['id'] ?>" class="btn" style="width: 100%; background: #059669; color: white; text-align: center; display: inline-block; text-decoration: none; padding: 0.75rem; font-weight: 700; border-radius: 8px;">Open Group Dashboard &rarr;</a>
                 <?php elseif($group['is_member']): ?>
 
-                    <a href="group_view.php?id=<?= $group['id'] ?>" class="btn" style="width: 100%; background: #F1F5F9; color: var(--accent-green); text-align: center; display: inline-block; text-decoration: none; padding: 0.75rem; font-weight: 700; border-radius: 8px;">✓ Joined (View)</a>
+                    <a href="group_view.php?id=<?= $group['id'] ?>" class="btn" style="width: 100%; background: #F1F5F9; color: var(--accent-green); text-align: center; display: inline-block; text-decoration: none; padding: 0.75rem; font-weight: 700; border-radius: 8px;">Joined (View)</a>
                 <?php else: ?>
 
                     <button type="button" onclick="openJoinModal(<?= $group['id'] ?>, '<?= htmlspecialchars($group['name'], ENT_QUOTES) ?>')" class="btn btn-primary" style="width: 100%; background: var(--accent-green); font-weight: 700; padding: 0.75rem; border-radius: 8px;">
-                        🔒 Enter Code to Join
+                        Enter Code to Join
                     </button>
                 <?php endif; ?>
             </div>
@@ -313,7 +319,7 @@ $groups = $stmt->fetchAll();
     <div id="joinModal" class="modal">
         <div class="modal-content">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-                <h2 style="font-size: 1.35rem; margin: 0; color: #0F172A;">🔑 Enter Join Code</h2>
+                <h2 style="font-size: 1.35rem; margin: 0; color: #0F172A;">Enter Join Code</h2>
                 <button onclick="document.getElementById('joinModal').classList.remove('active')" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-secondary);">×</button>
             </div>
             <p style="color: var(--text-secondary); margin-bottom: 1.25rem; font-size: 0.92rem; line-height: 1.5;">

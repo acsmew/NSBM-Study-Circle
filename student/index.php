@@ -86,9 +86,9 @@ foreach ($all_materials as $m) {
 
         <aside class="sidebar">
             <ul class="sidebar-menu">
-                <li><a href="index.php" class="sidebar-link active"><span class="sidebar-icon">🏠</span><span class="sidebar-text">Home</span></a></li>
-                <li><a href="forum.php" class="sidebar-link"><span class="sidebar-icon">💬</span><span class="sidebar-text">Forum</span></a></li>
-                <li><a href="groups.php" class="sidebar-link"><span class="sidebar-icon">👥</span><span class="sidebar-text">Study Groups</span></a></li>
+                <li><a href="index.php" class="sidebar-link active"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span class="sidebar-text">Home</span></a></li>
+                <li><a href="forum.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span class="sidebar-text">Forum</span></a></li>
+                <li><a href="groups.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="sidebar-text">Study Groups</span></a></li>
             </ul>
         </aside>
 
@@ -162,7 +162,7 @@ foreach ($all_materials as $m) {
 
             <div class="results-status-bar">
                 <span id="resultsCountText">Showing all materials</span>
-                <span id="activeFilterBadge" style="display: none; background: #EFF6FF; color: var(--accent-blue); padding: 3px 10px; border-radius: 50px; font-weight: 700; font-size: 0.8rem;"></span>
+                <span id="activeFilterBadge" style="display: none; background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; padding: 3px 10px; border-radius: 50px; font-weight: 700; font-size: 0.8rem;"></span>
             </div>
 
             <div class="grid-container" id="notesGrid">
@@ -173,8 +173,8 @@ foreach ($all_materials as $m) {
                     $mat_batch = $mat['author_batch'] ?: '26.1';
                     $mat_size = $mat['file_size'] ?: '2.4 MB';
 
-                    $tag_bg = '#2563EB';
-                    if ($mat_faculty === 'Business') $tag_bg = '#059669';
+                    $tag_bg = '#059669';
+                    if ($mat_faculty === 'Business') $tag_bg = '#0D9488';
                     elseif ($mat_faculty === 'Engineering') $tag_bg = '#D97706';
                     elseif ($mat_faculty === 'Science') $tag_bg = '#7C3AED';
 
@@ -217,13 +217,14 @@ foreach ($all_materials as $m) {
                     <?php endif; ?>
 
                     <div style="font-size: 0.76rem; color: #64748B; text-align: center; margin-bottom: 1rem; font-weight: 700; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;">
-                        <span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px;">🎓 <?= htmlspecialchars($mat_year) ?></span>
-                        <span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px;">📦 <?= htmlspecialchars($mat_size) ?></span>
+                        <span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px;"><?= htmlspecialchars($mat_year) ?></span>
+                        <span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px;"><?= htmlspecialchars($mat_size) ?></span>
                     </div>
 
                     <div class="card-footer" style="margin-top: auto;">
                         <a href="download.php?id=<?= $mat['id'] ?>" class="btn-download" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                            <span>⬇️</span> Download Note
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>Download Note</span>
                         </a>
                     </div>
                 </div>
@@ -231,7 +232,9 @@ foreach ($all_materials as $m) {
             </div>
 
             <div id="noResultsBox" style="display: none; text-align: center; padding: 3.5rem 1.5rem; background: var(--bg-secondary); border-radius: var(--border-radius-md); border: 2px dashed var(--border-color); margin-top: 1rem;">
-                <div style="font-size: 3rem; margin-bottom: 0.75rem;">🔍</div>
+                <div style="display: flex; justify-content: center; margin-bottom: 0.75rem;">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
                 <h3 style="font-size: 1.2rem; color: #1E293B; margin-bottom: 0.5rem;">No Study Notes Found</h3>
                 <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 600;">No notes match your selected faculty or filters. Try clearing some filters or searching for something else.</p>
                 <button type="button" onclick="clearAllFilters()" class="btn btn-primary">

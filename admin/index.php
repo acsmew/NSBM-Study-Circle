@@ -61,16 +61,17 @@ $recent_forum = $pdo->query("
             </div>
 
             <ul class="sidebar-menu">
-                <li><a href="index.php" class="active"><span class="icon">📊</span> Dashboard</a></li>
-                <li><a href="students.php"><span class="icon">👥</span> Manage Students</a></li>
-                <li><a href="notes.php"><span class="icon">📚</span> Manage Notes</a></li>
-                <li><a href="forum.php"><span class="icon">💬</span> Manage Forum</a></li>
-                <li><a href="../student/index.php" target="_blank"><span class="icon">🌐</span> Student View ↗</a></li>
+                <li><a href="index.php" class="active"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span> Dashboard</a></li>
+                <li><a href="students.php"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span> Manage Students</a></li>
+                <li><a href="notes.php"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span> Manage Notes</a></li>
+                <li><a href="forum.php"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span> Manage Forum</a></li>
+                <li><a href="../student/index.php" target="_blank"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span> Student View ↗</a></li>
             </ul>
 
             <div class="sidebar-footer">
                 <a href="../logout.php" class="logout-btn">
-                    <span>🚪</span> Sign Out
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>Sign Out</span>
                 </a>
             </div>
         </aside>
@@ -104,7 +105,9 @@ $recent_forum = $pdo->query("
                         <h3>Total Students</h3>
                         <div class="stat-value"><?= number_format($total_students) ?></div>
                     </div>
-                    <div class="stat-icon-badge stat-badge-blue">👥</div>
+                    <div class="stat-icon-badge stat-badge-blue">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
                 </a>
 
                 <a href="notes.php" class="stat-card" title="Click to Manage Uploaded Notes">
@@ -112,7 +115,9 @@ $recent_forum = $pdo->query("
                         <h3>Uploaded Notes</h3>
                         <div class="stat-value"><?= number_format($total_materials) ?></div>
                     </div>
-                    <div class="stat-icon-badge stat-badge-green">📚</div>
+                    <div class="stat-icon-badge stat-badge-green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
                 </a>
 
                 <a href="forum.php" class="stat-card" title="Click to Manage Forum Discussions">
@@ -120,7 +125,9 @@ $recent_forum = $pdo->query("
                         <h3>Forum Topics</h3>
                         <div class="stat-value"><?= number_format($total_forum) ?></div>
                     </div>
-                    <div class="stat-icon-badge stat-badge-purple">💬</div>
+                    <div class="stat-icon-badge stat-badge-purple">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
                 </a>
 
                 <div class="stat-card">
@@ -128,7 +135,9 @@ $recent_forum = $pdo->query("
                         <h3>Study Groups</h3>
                         <div class="stat-value"><?= number_format($total_groups) ?></div>
                     </div>
-                    <div class="stat-icon-badge stat-badge-orange">👥</div>
+                    <div class="stat-icon-badge stat-badge-orange">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
                 </div>
             </div>
 
@@ -136,7 +145,7 @@ $recent_forum = $pdo->query("
 
                 <div class="overview-card">
                     <div class="card-header">
-                        <h2><span>👥</span> Recent Students</h2>
+                        <h2>Recent Students</h2>
                         <a href="students.php">Manage All Students →</a>
                     </div>
                     <ul class="item-list">
@@ -182,7 +191,7 @@ $recent_forum = $pdo->query("
 
                 <div class="overview-card" style="grid-column: 1 / -1;">
                     <div class="card-header">
-                        <h2><span>💬</span> Recent Forum Discussions</h2>
+                        <h2>Recent Forum Discussions</h2>
                         <a href="forum.php">Manage All Discussions →</a>
                     </div>
                     <ul class="item-list">
@@ -197,7 +206,7 @@ $recent_forum = $pdo->query("
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <span style="background: #FAF5FF; color: #7C3AED; font-weight: 700; font-size: 0.75rem; padding: 2px 8px; border-radius: 50px;">
-                                    💬 <?= $f['reply_count'] ?> Replies
+                                    <?= $f['reply_count'] ?> Replies
                                 </span>
                                 <span style="color: #94A3B8; font-size: 0.8rem;"><?= date('M d, Y', strtotime($f['created_at'])) ?></span>
                             </div>

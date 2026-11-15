@@ -255,15 +255,17 @@ if (empty($subjects)) {
         </div>
         <div class="nav-right" style="display: flex; align-items: center; gap: 1rem;">
             <div class="profile-badge-pill">
-                <span>🎓 <strong><?= htmlspecialchars($current_user['name']) ?></strong></span>
-                <span style="color:#059669; background:#D1FAE5; padding: 2px 6px; border-radius:4px; font-size:0.75rem;"><?= htmlspecialchars($current_batch) ?></span>
-                <span style="color:#2563EB; background:#DBEAFE; padding: 2px 6px; border-radius:4px; font-size:0.75rem;"><?= htmlspecialchars($current_faculty) ?></span>
-                <button onclick="document.getElementById('profileModal').classList.add('active')" style="background:none; border:none; color:#64748B; cursor:pointer; font-size:0.85rem; margin-left:2px;" title="Edit Batch/Faculty">✏️</button>
+                <span><strong><?= htmlspecialchars($current_user['name']) ?></strong></span>
+                <span style="color:#059669; background:#ECFDF5; border: 1px solid #A7F3D0; padding: 2px 6px; border-radius:4px; font-size:0.75rem; font-weight:700;"><?= htmlspecialchars($current_batch) ?></span>
+                <span style="color:#047857; background:#D1FAE5; padding: 2px 6px; border-radius:4px; font-size:0.75rem; font-weight:700;"><?= htmlspecialchars($current_faculty) ?></span>
+                <button onclick="document.getElementById('profileModal').classList.add('active')" style="background:none; border:none; color:#64748B; cursor:pointer; font-size:0.85rem; margin-left:2px; display:inline-flex; align-items:center;" title="Edit Batch/Faculty"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
             </div>
             <a href="materials.php" class="btn-upload">Upload Note</a>
             <div class="user-profile">
                 <div class="avatar-small"><?= strtoupper(substr($_SESSION['name'], 0, 1)) ?></div>
-                <a href="../logout.php" style="margin-left: 0.5rem;" title="Logout">🚪</a>
+                <a href="../logout.php" style="margin-left: 0.5rem; color: var(--text-secondary);" title="Sign out">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </a>
             </div>
         </div>
     </nav>
@@ -272,9 +274,9 @@ if (empty($subjects)) {
 
         <aside class="sidebar">
             <ul class="sidebar-menu">
-                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon">🏠</span><span class="sidebar-text">Home</span></a></li>
-                <li><a href="forum.php" class="sidebar-link active"><span class="sidebar-icon">💬</span><span class="sidebar-text">Forum</span></a></li>
-                <li><a href="groups.php" class="sidebar-link"><span class="sidebar-icon">👥</span><span class="sidebar-text">Study Groups</span></a></li>
+                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span class="sidebar-text">Home</span></a></li>
+                <li><a href="forum.php" class="sidebar-link active"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span class="sidebar-text">Forum</span></a></li>
+                <li><a href="groups.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="sidebar-text">Study Groups</span></a></li>
             </ul>
         </aside>
 
@@ -283,10 +285,10 @@ if (empty($subjects)) {
 
                 <div class="forum-header-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h1 style="font-size: 1.85rem; color: #0F172A; margin-bottom: 0.25rem;">Discussion Forum 💬</h1>
+                        <h1 style="font-size: 1.85rem; color: #0F172A; margin-bottom: 0.25rem;">Discussion Forum</h1>
                         <p style="color: #64748B; font-weight: 600; font-size: 0.95rem;">Ask doubts, discuss past papers, react & help your campus friends.</p>
                     </div>
-                    <button onclick="openPostModal()" class="btn btn-primary" style="background: var(--accent-blue); padding: 0.75rem 1.25rem; border-radius: 12px; font-weight: 700; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);">
+                    <button onclick="openPostModal()" class="btn btn-primary" style="background: #059669; padding: 0.75rem 1.25rem; border-radius: 12px; font-weight: 700; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
                         + Ask Question
                     </button>
                 </div>
@@ -352,7 +354,7 @@ if (empty($subjects)) {
 
                         <div class="post-author-bar">
                             <div class="author-info-wrap">
-                                <div class="avatar-circle" style="background: linear-gradient(135deg, #3B82F6, #1D4ED8);">
+                                <div class="avatar-circle" style="background: #059669;">
                                     <?= strtoupper(substr($post['author_name'] ?? 'U', 0, 1)) ?>
                                 </div>
                                 <div>
@@ -421,12 +423,12 @@ if (empty($subjects)) {
                             </div>
 
                             <button class="action-button-btn" onclick="toggleComments(<?= $post['id'] ?>)">
-                                <span>💬</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                                 <span>Comment</span>
                             </button>
 
                             <button class="action-button-btn" onclick="sharePostLink(<?= $post['id'] ?>)">
-                                <span>🔗</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
                                 <span>Copy Link</span>
                             </button>
                         </div>
@@ -467,10 +469,12 @@ if (empty($subjects)) {
 
                     <?php if(empty($posts)): ?>
                         <div style="text-align: center; padding: 4rem 2rem; background: white; border-radius: var(--border-radius-lg); border: 2px dashed #CBD5E1;">
-                            <div style="font-size: 3.5rem; margin-bottom: 1rem;">🤔</div>
+                            <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            </div>
                             <h3 style="margin-bottom: 0.5rem; font-size: 1.35rem;">No Discussions Found</h3>
                             <p style="color: #64748B; margin-bottom: 1.5rem; font-weight: 600;">Be the first student to ask a question, share notes or start a study discussion!</p>
-                            <button onclick="openPostModal()" class="btn btn-primary" style="background: var(--accent-blue);">+ Ask the First Question</button>
+                            <button onclick="openPostModal()" class="btn btn-primary" style="background: #059669;">+ Ask the First Question</button>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -522,7 +526,7 @@ if (empty($subjects)) {
 
                 <div class="form-group" style="margin-bottom: 1.5rem; background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 2px dashed #CBD5E1;">
                     <label class="form-label" style="font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
-                        <span>📷 Attach Photo or 🎥 Video (Optional)</span>
+                        <span>Attach Photo or Video (Optional)</span>
                         <span style="font-size: 0.75rem; color: #94A3B8; font-weight: 600;">Max 15MB Photo / 60MB Video</span>
                     </label>
                     <input type="file" name="media" id="mediaFileInput" accept="image/*,video/*" class="form-control" onchange="previewMediaUpload(this)">
@@ -534,8 +538,8 @@ if (empty($subjects)) {
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.95rem; font-size: 1.05rem; font-weight: 800; border-radius: 12px; background: var(--accent-blue);">
-                    Publish Post 🚀
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.95rem; font-size: 1.05rem; font-weight: 800; border-radius: 12px; background: #059669;">
+                    Publish Post
                 </button>
             </form>
         </div>

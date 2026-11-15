@@ -101,6 +101,13 @@ body {
     font-size: 1.2rem;
     width: 24px;
     text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.sidebar-menu a .icon svg {
+    width: 18px;
+    height: 18px;
 }
 
 .sidebar-footer {

@@ -55,16 +55,17 @@ $total_students = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'student'
             </div>
 
             <ul class="sidebar-menu">
-                <li><a href="index.php"><span class="icon">📊</span> Dashboard</a></li>
-                <li><a href="students.php" class="active"><span class="icon">👥</span> Manage Students</a></li>
-                <li><a href="notes.php"><span class="icon">📚</span> Manage Notes</a></li>
-                <li><a href="forum.php"><span class="icon">💬</span> Manage Forum</a></li>
-                <li><a href="../student/index.php" target="_blank"><span class="icon">🌐</span> Student View ↗</a></li>
+                <li><a href="index.php"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span> Dashboard</a></li>
+                <li><a href="students.php" class="active"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span> Manage Students</a></li>
+                <li><a href="notes.php"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span> Manage Notes</a></li>
+                <li><a href="forum.php"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span> Manage Forum</a></li>
+                <li><a href="../student/index.php" target="_blank"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span> Student View ↗</a></li>
             </ul>
 
             <div class="sidebar-footer">
                 <a href="../logout.php" class="logout-btn">
-                    <span>🚪</span> Sign Out
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>Sign Out</span>
                 </a>
             </div>
         </aside>
@@ -78,7 +79,7 @@ $total_students = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'student'
                 </div>
                 <div>
                     <span style="background: #ECFDF5; color: #047857; padding: 6px 14px; border-radius: 50px; font-weight: 800; font-size: 0.9rem; border: 1px solid #A7F3D0;">
-                        👥 <?= $total_students ?> Active Students
+                        <?= $total_students ?> Active Students
                     </span>
                 </div>
             </div>
@@ -93,7 +94,7 @@ $total_students = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'student'
             <div class="content-section">
                 <div class="section-header">
                     <div class="section-header-title">
-                        <span>👥</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         <h2>Student Accounts Directory</h2>
                         <span class="section-counter"><?= count($users) ?> Total</span>
                     </div>
@@ -128,7 +129,7 @@ $total_students = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'student'
                                 </td>
                                 <td>
                                     <?php if ($u['role'] === 'admin'): ?>
-                                        <span class="badge badge-admin">👑 Admin</span>
+                                        <span class="badge badge-admin">Admin</span>
                                     <?php else: ?>
                                         <span class="badge badge-student">Student</span>
                                     <?php endif; ?>

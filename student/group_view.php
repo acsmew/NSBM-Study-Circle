@@ -300,7 +300,9 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
             <a href="materials.php" class="btn-upload">Upload Note</a>
             <div class="user-profile">
                 <div class="avatar-small"><?= strtoupper(substr($_SESSION['name'], 0, 1)) ?></div>
-                <a href="../logout.php" style="margin-left: 0.5rem;" title="Logout">🚪</a>
+                <a href="../logout.php" style="margin-left: 0.5rem; color: var(--text-secondary);" title="Sign out">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </a>
             </div>
         </div>
     </nav>
@@ -309,9 +311,9 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
 
         <aside class="sidebar">
             <ul class="sidebar-menu">
-                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon">🏠</span><span class="sidebar-text">Home</span></a></li>
-                <li><a href="forum.php" class="sidebar-link"><span class="sidebar-icon">💬</span><span class="sidebar-text">Forum</span></a></li>
-                <li><a href="groups.php" class="sidebar-link active"><span class="sidebar-icon">👥</span><span class="sidebar-text">Study Groups</span></a></li>
+                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span class="sidebar-text">Home</span></a></li>
+                <li><a href="forum.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span class="sidebar-text">Forum</span></a></li>
+                <li><a href="groups.php" class="sidebar-link active"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="sidebar-text">Study Groups</span></a></li>
             </ul>
         </aside>
 
@@ -336,7 +338,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                         <?= htmlspecialchars($_SESSION['flash_created_code']) ?>
                     </div>
                     <button type="button" onclick="copyJoinCode('<?= htmlspecialchars($_SESSION['flash_created_code'], ENT_QUOTES) ?>')" class="btn" style="background: #059669; color: white; font-weight: 800; padding: 0.7rem 1.25rem; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);">
-                        📋 Copy Code
+                        Copy Code
                     </button>
                 </div>
             </div>
@@ -358,34 +360,34 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
 
                     <div class="header-action-buttons">
                         <button onclick="document.getElementById('materialModal').classList.add('active')" class="btn" style="background: #047857; color: white; border: none; font-weight: 800; padding: 0.85rem 1.4rem; box-shadow: 0 4px 14px rgba(4, 120, 87, 0.35);">
-                            + Share Study Material 📚
+                            + Share Study Material
                         </button>
                         <button onclick="document.getElementById('sessionModal').classList.add('active')" class="btn" style="background: white; color: #047857; border: 1px solid #A7F3D0; font-weight: 800; padding: 0.85rem 1.4rem;">
-                            + Schedule Session 📹
+                            + Schedule Session
                         </button>
                     </div>
                 </div>
 
                 <div style="margin-top: 1rem; display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap;">
                     <span style="background: white; color: #059669; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 800; font-size: 0.9rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-                        👑 Admin: <?= htmlspecialchars($group['creator_name']) ?> <?= $is_creator ? '(You)' : '' ?>
+                        Admin: <?= htmlspecialchars($group['creator_name']) ?> <?= $is_creator ? '(You)' : '' ?>
                     </span>
                     <span style="background: white; color: #059669; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 800; font-size: 0.9rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-                        👥 <?= count($members) ?> Members
+                        <?= count($members) ?> Members
                     </span>
                     <span style="background: white; color: #059669; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 800; font-size: 0.9rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-                        📚 <?= count($materials) ?> Materials <?= count($pinned_materials) ? '('.count($pinned_materials).' Pinned)' : '' ?>
+                        <?= count($materials) ?> Materials <?= count($pinned_materials) ? '('.count($pinned_materials).' Pinned)' : '' ?>
                     </span>
 
                     <span style="background: #1E293B; color: #F8FAFC; padding: 0.5rem 1.1rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
-                        <span>🔑 Join Code:</span>
+                        <span>Join Code:</span>
                         <code id="groupJoinCodeText" style="color: #34D399; font-weight: 800; font-size: 0.95rem; font-family: monospace; letter-spacing: 0.5px;"><?= htmlspecialchars($group['join_code'] ?? 'N/A') ?></code>
-                        <button type="button" id="btnCopyCode" onclick="copyJoinCode('<?= htmlspecialchars($group['join_code'] ?? '', ENT_QUOTES) ?>')" style="background: rgba(255,255,255,0.18); color: white; border: none; border-radius: 20px; padding: 3px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s;" title="Copy Join Code to Clipboard">📋 Copy</button>
+                        <button type="button" id="btnCopyCode" onclick="copyJoinCode('<?= htmlspecialchars($group['join_code'] ?? '', ENT_QUOTES) ?>')" style="background: rgba(255,255,255,0.18); color: white; border: none; border-radius: 20px; padding: 3px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s;" title="Copy Join Code to Clipboard">Copy</button>
                     </span>
 
                     <?php if($is_creator): ?>
                     <span style="background: #10B981; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
-                        ✨ You have Admin Pin & Host control
+                        You have Admin Pin & Host control
                     </span>
                     <?php endif; ?>
                 </div>
@@ -399,7 +401,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                             <div>
                                 <h2 style="font-size: 1.35rem; color: #0F172A; display: flex; align-items: center; gap: 8px;">
-                                    <span>📹</span> Live Sessions & Schedule
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg> Live Sessions & Schedule
                                 </h2>
                                 <p style="color: #64748B; font-size: 0.85rem; font-weight: 600; margin-top: 2px;">
                                     Live study meetings and group schedule.
@@ -422,34 +424,34 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                                     <?php elseif($status === 'ended'): ?>
                                         <span class="ended-badge">Ended</span>
                                     <?php else: ?>
-                                        <span class="scheduled-badge">⏳ Scheduled</span>
+                                        <span class="scheduled-badge">Scheduled</span>
                                     <?php endif; ?>
                                 </div>
                                 <div style="color: var(--text-secondary); font-size: 0.82rem; font-weight: 600;">
-                                    📅 <?= date('M d, Y', strtotime($session['schedule_time'])) ?> &nbsp;•&nbsp; 🕒 <?= date('g:i A', strtotime($session['schedule_time'])) ?>
+                                    <?= date('M d, Y', strtotime($session['schedule_time'])) ?> &nbsp;•&nbsp; <?= date('g:i A', strtotime($session['schedule_time'])) ?>
                                 </div>
                             </div>
 
                             <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
                             <?php if(!empty($session['meeting_link'])): ?>
-                                <a href="<?= htmlspecialchars($session['meeting_link']) ?>" target="_blank" class="btn" style="background: #EFF6FF; color: var(--accent-blue); padding: 0.5rem 0.85rem; font-size: 0.82rem; font-weight: 700;">Join Link</a>
+                                <a href="<?= htmlspecialchars($session['meeting_link']) ?>" target="_blank" class="btn" style="background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; padding: 0.5rem 0.85rem; font-size: 0.82rem; font-weight: 700;">Join Link</a>
                             <?php else: ?>
                                 <?php if($is_creator): ?>
                                     <?php if($status === 'live'): ?>
-                                        <button onclick="startJitsi('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>', true)" class="btn" style="background: #10B981; color: white; border: none; font-weight: 700; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem;">🟢 Re-join</button>
-                                        <button onclick="hostEndMeeting('<?= $session['id'] ?>')" class="btn" style="background: #EF4444; color: white; border: none; font-weight: 700; cursor: pointer; padding: 0.5rem 0.75rem; font-size: 0.82rem;">⏹ End</button>
+                                        <button onclick="startJitsi('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>', true)" class="btn" style="background: #10B981; color: white; border: none; font-weight: 700; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem;">Re-join</button>
+                                        <button onclick="hostEndMeeting('<?= $session['id'] ?>')" class="btn" style="background: #EF4444; color: white; border: none; font-weight: 700; cursor: pointer; padding: 0.5rem 0.75rem; font-size: 0.82rem;">End</button>
                                     <?php elseif($status === 'ended'): ?>
-                                        <button onclick="hostStartMeeting('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>')" class="btn" style="background: #F1F5F9; color: var(--text-primary); border: 1px solid #CBD5E1; font-weight: 600; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem;">🔄 Restart</button>
+                                        <button onclick="hostStartMeeting('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>')" class="btn" style="background: #F1F5F9; color: var(--text-primary); border: 1px solid #CBD5E1; font-weight: 600; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem;">Restart</button>
                                     <?php else: ?>
-                                        <button onclick="hostStartMeeting('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>')" class="btn" style="background: #10B981; color: white; border: none; font-weight: 700; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; box-shadow: 0 4px 10px rgba(16,185,129,0.3);">🟢 Start</button>
+                                        <button onclick="hostStartMeeting('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>')" class="btn" style="background: #10B981; color: white; border: none; font-weight: 700; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; box-shadow: 0 4px 10px rgba(16,185,129,0.3);">Start</button>
                                     <?php endif; ?>
                                 <?php else: ?>
                                     <?php if($status === 'live'): ?>
-                                        <button onclick="startJitsi('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>', false)" class="btn btn-live-pulse" style="background: #10B981; color: white; border: none; font-weight: 800; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem;">🟢 Join Live</button>
+                                        <button onclick="startJitsi('<?= $session['id'] ?>', '<?= htmlspecialchars($session['title'], ENT_QUOTES) ?>', false)" class="btn btn-live-pulse" style="background: #10B981; color: white; border: none; font-weight: 800; cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem;">Join Live</button>
                                     <?php elseif($status === 'ended'): ?>
                                         <button disabled class="btn" style="background: #F8FAFC; color: #94A3B8; border: 1px solid #E2E8F0; cursor: not-allowed; font-size: 0.8rem; padding: 0.5rem 0.75rem;">Ended</button>
                                     <?php else: ?>
-                                        <button disabled class="btn" style="background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; cursor: not-allowed; font-weight: 600; font-size: 0.8rem; padding: 0.5rem 0.75rem;" title="Waiting for host to start..."><span style="margin-right: 4px;">🔒</span> Waiting</button>
+                                        <button disabled class="btn" style="background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; cursor: not-allowed; font-weight: 600; font-size: 0.8rem; padding: 0.5rem 0.75rem;" title="Waiting for host to start...">Waiting</button>
                                     <?php endif; ?>
                                 <?php endif; ?>
                             <?php endif; ?>
@@ -467,7 +469,9 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
 
                         <?php if(empty($sessions)): ?>
                         <div style="text-align: center; padding: 2.5rem 1.5rem; background: white; border-radius: var(--border-radius-md); border: 2px dashed var(--border-color);">
-                            <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📅</div>
+                            <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </div>
                             <h3 style="font-size: 1.05rem; color: #1E293B; margin-bottom: 0.35rem;">No Sessions Scheduled Yet</h3>
                             <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.85rem;">Schedule a live group meeting or video study circle.</p>
                             <button onclick="document.getElementById('sessionModal').classList.add('active')" class="btn" style="background: #F1F5F9; color: var(--text-primary); font-size: 0.85rem; font-weight: 700;">+ Schedule Now</button>
@@ -478,7 +482,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                     <div style="background: white; border-radius: var(--border-radius-md); padding: 1.35rem; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.75rem;">
                             <h3 style="margin: 0; font-size: 1.05rem; color: #0F172A; display: flex; align-items: center; gap: 6px;">
-                                <span>👥</span> Group Members
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Group Members
                             </h3>
                             <span style="font-size: 0.8rem; background: #ECFDF5; color: #047857; padding: 2px 10px; border-radius: 50px; font-weight: 800; border: 1px solid #A7F3D0;">
                                 <?= count($members) ?> <?= count($members) === 1 ? 'Member' : 'Members' ?>
@@ -490,7 +494,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                             ?>
                             <li style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
                                 <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
-                                    <div class="avatar-small" style="width: 32px; height: 32px; font-size: 0.85rem; background: var(--accent-blue); flex-shrink: 0; font-weight: 800;">
+                                    <div class="avatar-small" style="width: 32px; height: 32px; font-size: 0.85rem; background: #059669; flex-shrink: 0; font-weight: 800;">
                                         <?= strtoupper(substr($member['name'], 0, 1)) ?>
                                     </div>
                                     <div style="min-width: 0;">
@@ -505,7 +509,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                                     </div>
                                 </div>
                                 <?php if($is_mem_creator): ?>
-                                    <span style="background: #FEF3C7; color: #B45309; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; border: 1px solid #FCD34D; flex-shrink: 0;">👑 Admin</span>
+                                    <span style="background: #ECFDF5; color: #059669; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; border: 1px solid #A7F3D0; flex-shrink: 0;">Admin</span>
                                 <?php else: ?>
                                     <span style="background: #F1F5F9; color: #64748B; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; flex-shrink: 0;">Member</span>
                                 <?php endif; ?>
@@ -578,14 +582,14 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                                     <?php endif; ?>
 
                                     <div style="font-size: 0.78rem; color: #64748B; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                                        <span>👤 <strong><?= htmlspecialchars($mat['uploader_name']) ?></strong></span>
+                                        <span><strong><?= htmlspecialchars($mat['uploader_name']) ?></strong></span>
                                         <?php if(!empty($mat['uploader_batch'])): ?>
                                             <span style="background: #ECFDF5; color: #047857; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-size: 0.7rem;"><?= htmlspecialchars($mat['uploader_batch']) ?></span>
                                         <?php endif; ?>
                                         <span>•</span>
-                                        <span>📦 <?= htmlspecialchars($mat['file_size']) ?></span>
+                                        <span><?= htmlspecialchars($mat['file_size']) ?></span>
                                         <span>•</span>
-                                        <span>📅 <?= date('M d, Y', strtotime($mat['created_at'])) ?></span>
+                                        <span><?= date('M d, Y', strtotime($mat['created_at'])) ?></span>
                                     </div>
                                 </div>
                             </div>
@@ -596,8 +600,8 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 8px;">
 
-                                    <a href="../<?= htmlspecialchars($mat['file_path']) ?>" download class="btn" style="background: #EFF6FF; color: var(--accent-blue); padding: 0.45rem 0.85rem; font-size: 0.82rem; border-radius: 6px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-                                        ⬇️ Download
+                                    <a href="../<?= htmlspecialchars($mat['file_path']) ?>" download class="btn" style="background: #ECFDF5; color: #059669; padding: 0.45rem 0.85rem; font-size: 0.82rem; border-radius: 6px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download
                                     </a>
 
                                     <?php if($is_creator): ?>
@@ -606,11 +610,11 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                                         <input type="hidden" name="material_id" value="<?= $mat['id'] ?>">
                                         <?php if($is_pinned): ?>
                                             <button type="submit" class="btn" style="background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; padding: 0.45rem 0.75rem; font-size: 0.82rem; border-radius: 6px; font-weight: 700; cursor: pointer;" title="Unpin this material">
-                                                📍 Unpin
+                                                Unpin
                                             </button>
                                         <?php else: ?>
                                             <button type="submit" class="btn" style="background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; padding: 0.45rem 0.75rem; font-size: 0.82rem; border-radius: 6px; font-weight: 700; cursor: pointer;" title="Pin this material to top">
-                                                📌 Pin
+                                                Pin
                                             </button>
                                         <?php endif; ?>
                                     </form>
@@ -632,7 +636,9 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
 
                         <?php if(empty($materials)): ?>
                         <div style="text-align: center; padding: 2.5rem 1.5rem; background: white; border-radius: var(--border-radius-md); border: 2px dashed var(--border-color);">
-                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📁</div>
+                            <div style="display: flex; justify-content: center; margin-bottom: 0.5rem;">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </div>
                             <h3 style="margin-bottom: 0.35rem; font-size: 1.05rem; color: #1E293B;">No Study Materials Shared Yet</h3>
                             <p style="color: var(--text-secondary); margin-bottom: 1.2rem; font-size: 0.85rem; font-weight: 600;">Share past paper solutions, lecture notes, or slides with your group.</p>
                             <button onclick="document.getElementById('materialModal').classList.add('active')" class="btn btn-primary" style="background: var(--accent-green); font-size: 0.85rem; font-weight: 700;">
@@ -675,7 +681,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                     <small style="color: #64748B; font-weight: 600; display: block; margin-top: 4px;">Supports PDF, Word, PowerPoint, Excel, Images, Code & ZIP files (Max 50MB)</small>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; background: var(--accent-green); padding: 0.9rem; font-size: 1rem; font-weight: 800;">
-                    Upload & Share with Group 🚀
+                    Upload & Share with Group
                 </button>
             </form>
         </div>
@@ -684,7 +690,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
     <div id="sessionModal" class="modal">
         <div class="modal-content">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h2 style="margin: 0; font-size: 1.35rem;">Schedule a Live Session 📹</h2>
+                <h2 style="margin: 0; font-size: 1.35rem;">Schedule a Live Session</h2>
                 <button onclick="document.getElementById('sessionModal').classList.remove('active')" style="background: none; border: none; font-size: 1.75rem; cursor: pointer; color: var(--text-secondary);">&times;</button>
             </div>
             <form method="POST">
@@ -702,7 +708,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                     <input type="url" name="meeting_link" class="form-control" placeholder="Leave empty for In-App Jitsi Meeting">
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; background: var(--accent-green); padding: 0.9rem; font-size: 1rem; font-weight: 800;">
-                    Schedule Meeting 🗓️
+                    Schedule Meeting
                 </button>
             </form>
         </div>
@@ -718,7 +724,7 @@ $pinned_materials = array_filter($materials, function($m) { return $m['is_pinned
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <?php if($is_creator): ?>
                     <button onclick="hostEndMeetingFromModal()" id="btnModalEnd" class="btn" style="background: #EF4444; color: white; border: none; padding: 0.45rem 1rem; font-size: 0.85rem; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                        ⏹ End Meeting for All
+                        End Meeting for All
                     </button>
                     <?php endif; ?>
                     <button onclick="closeJitsi()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">&times;</button>

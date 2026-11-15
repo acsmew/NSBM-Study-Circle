@@ -135,9 +135,9 @@
     letter-spacing: 0.3px;
 }
 .badge-faculty {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border: 1px solid #BFDBFE;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
     font-size: 0.75rem;
     font-weight: 800;
     padding: 2px 8px;
@@ -337,7 +337,7 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+    background: #059669;
     color: white;
     font-size: 0.85rem;
     font-weight: 800;
@@ -403,11 +403,11 @@
 }
 .comment-input-field:focus {
     background: white;
-    border-color: #3B82F6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
 }
 .comment-send-btn {
-    background: var(--accent-blue);
+    background: #059669;
     color: white;
     border: none;
     width: 40px;
@@ -421,7 +421,7 @@
     flex-shrink: 0;
 }
 .comment-send-btn:hover {
-    background: #2563EB;
+    background: #047857;
     transform: scale(1.05);
 }
 

@@ -154,7 +154,9 @@ elseif ($user_react === 'sad')  { $react_label = 'Sad';  $react_icon = '😢'; $
             <a href="materials.php" class="btn-upload">Upload Note</a>
             <div class="user-profile">
                 <div class="avatar-small"><?= strtoupper(substr($_SESSION['name'], 0, 1)) ?></div>
-                <a href="../logout.php" style="margin-left: 0.5rem;">🚪</a>
+                <a href="../logout.php" style="margin-left: 0.5rem; color: var(--text-secondary);" title="Sign out">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </a>
             </div>
         </div>
     </nav>
@@ -163,9 +165,9 @@ elseif ($user_react === 'sad')  { $react_label = 'Sad';  $react_icon = '😢'; $
 
         <aside class="sidebar">
             <ul class="sidebar-menu">
-                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon">🏠</span><span class="sidebar-text">Home</span></a></li>
-                <li><a href="forum.php" class="sidebar-link active"><span class="sidebar-icon">💬</span><span class="sidebar-text">Forum</span></a></li>
-                <li><a href="groups.php" class="sidebar-link"><span class="sidebar-icon">👥</span><span class="sidebar-text">Study Groups</span></a></li>
+                <li><a href="index.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span class="sidebar-text">Home</span></a></li>
+                <li><a href="forum.php" class="sidebar-link active"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span class="sidebar-text">Forum</span></a></li>
+                <li><a href="groups.php" class="sidebar-link"><span class="sidebar-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span class="sidebar-text">Study Groups</span></a></li>
             </ul>
         </aside>
 
@@ -220,8 +222,9 @@ elseif ($user_react === 'sad')  { $react_label = 'Sad';  $react_icon = '😢'; $
                             <span>👍 ❤️ 😆</span>
                             <span id="detail-stat-reactions" style="margin-left: 6px;"><?= $post['reaction_count'] ?> reactions</span>
                         </div>
-                        <div>
-                            <span>💬 <?= count($replies) ?> replies</span>
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span><?= count($replies) ?> replies</span>
                         </div>
                     </div>
 
@@ -241,7 +244,7 @@ elseif ($user_react === 'sad')  { $react_label = 'Sad';  $react_icon = '😢'; $
                         </div>
 
                         <button class="action-button-btn" onclick="document.getElementById('replyTextArea').focus()">
-                            <span>💬</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                             <span>Write a Reply</span>
                         </button>
                     </div>
@@ -287,8 +290,8 @@ elseif ($user_react === 'sad')  { $react_label = 'Sad';  $react_icon = '😢'; $
                         <div class="form-group" style="margin-bottom: 1rem;">
                             <textarea name="content" id="replyTextArea" class="form-control" rows="4" required placeholder="Type your answer or helpful advice here..."></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="background: var(--accent-blue); padding: 0.75rem 1.75rem; font-weight: 700;">
-                            Submit Reply 🚀
+                        <button type="submit" class="btn btn-primary" style="background: #059669; padding: 0.75rem 1.75rem; font-weight: 700;">
+                            Submit Reply
                         </button>
                     </form>
                 </div>
