@@ -141,7 +141,6 @@ $reg_faculty = isset($_POST['faculty']) ? htmlspecialchars($_POST['faculty']) : 
 
                 <?php if ($is_admin_mode): ?>
                     <div style="padding: 0.75rem 1rem; background: #ECFDF5; border: 1.5px solid #A7F3D0; color: #065F46; border-radius: 12px; margin-bottom: 1.25rem; font-weight: 700; font-size: 0.88rem; text-align: left; display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 1.2rem;">👑</span>
                         <span>Admin Credentials pre-filled! Click <strong>Sign In</strong> below.</span>
                     </div>
                 <?php endif; ?>
@@ -156,15 +155,15 @@ $reg_faculty = isset($_POST['faculty']) ? htmlspecialchars($_POST['faculty']) : 
                         <label class="form-label">Password</label>
                         <input type="password" name="password" class="form-control" required placeholder="••••••••" value="<?= htmlspecialchars($login_pass) ?>">
                     </div>
-                    <button type="submit" class="auth-btn-submit">Sign In to Study Circle &rarr;</button>
+                    <button type="submit" class="auth-btn-submit">Sign In</button>
                     <div class="auth-card-footer">
                         <div>
                             New student? <a href="#register" onclick="toggleForms(event, 'register')">Create account</a>
                         </div>
                         <?php if (!$is_admin_mode): ?>
-                            <a href="index.php?admin=1" style="color: #64748B;">👑 Admin</a>
+                            <a href="index.php?admin=1" style="color: #64748B;">Admin</a>
                         <?php else: ?>
-                            <a href="index.php" style="color: #64748B;">👤 Student Login</a>
+                            <a href="index.php" style="color: #64748B;">Student Login</a>
                         <?php endif; ?>
                     </div>
                 </form>
